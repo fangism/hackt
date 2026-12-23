@@ -216,6 +216,10 @@ public:
 		const value_type& v = value_type()) :
 		parent_type(k, v) { }
 
+#if __cplusplus >= 201103L
+	maplikeset_element(const this_type&) = default;
+#endif
+
 	const key_type&
 	get_key(void) const { return this->first; }
 
@@ -302,6 +306,10 @@ public:
 	maplikeset_element_derived(const key_type& k, 
 		const value_type& v = value_type()) :
 		value_type(v), key(k) { }
+
+#if __cplusplus >= 201103L
+	maplikeset_element_derived(const this_type&) = default;
+#endif
 
 	const key_type&
 	get_key(void) const { return key; }

@@ -106,11 +106,14 @@ MULTIDIMENSIONAL_SPARSE_SET_CLASS::add_ranges(const range_list_type& r) {
 	T j(i->first);
 	for ( ; j <= i->second; j++) {
 		// non-modifying probe first
-		const map_value_type probe(AS_A(const map_type&, index_map)[j]);
-		if (!probe) {
-			index_map[j] = map_value_type(new child_type);
+		const typename map_type::const_iterator f(index_map.find(j));
+		map_value_type sub;
+		if (f == index_map.end() || !f->second) {
+			sub = map_value_type(new child_type);
+			index_map[j] = sub;
+		} else {
+			sub = f->second;
 		}
-		map_value_type sub(index_map[j]);
 		INVARIANT(sub);
 		if (sub->add_ranges(sub_range))
 			overlap = true;
@@ -131,11 +134,14 @@ MULTIDIMENSIONAL_SPARSE_SET_CLASS::add_ranges(const S& r) {
 	T j(i->first);
 	for ( ; j <= i->second; j++) {
 		// non-modifying probe first
-		const map_value_type probe(AS_A(const map_type&, index_map)[j]);
-		if (!probe) {
-			index_map[j] = map_value_type(new child_type);
+		const typename map_type::const_iterator f(index_map.find(j));
+		map_value_type sub;
+		if (f == index_map.end() || !f->second) {
+			sub = map_value_type(new child_type);
+			index_map[j] = sub;
+		} else {
+			sub = f->second;
 		}
-		map_value_type sub(index_map[j]);
 		INVARIANT(sub);
 		if (sub->add_ranges(sub_range))
 			overlap = true;
@@ -155,14 +161,14 @@ MULTIDIMENSIONAL_SPARSE_SET_CLASS::delete_ranges(const range_list_type& r) {
 	T j = i->first;
 	for ( ; j <= i->second; j++) {
 		// non-modifying probe first
-		const map_value_type probe(AS_A(const map_type&, index_map)[j]);
-		if (probe) {
-			map_value_type sub(index_map[j]);
+		const typename map_type::iterator f(index_map.find(j));
+		if (f != index_map.end() && f->second) {
+			map_value_type sub(f->second);
 			INVARIANT(sub);
 			if (sub->delete_ranges(sub_range))
 				overlap = true;
 			if (sub->empty())
-				index_map.erase(j);
+				index_map.erase(f);
 		}
 	}
 	return overlap;
@@ -177,12 +183,12 @@ MULTIDIMENSIONAL_SPARSE_SET_CLASS::meet(const this_type& s) {
 	typename map_type::iterator i(index_map.begin());
 	for ( ; i!=index_map.end(); i++) {
 		// recall map_value_type is pointer-class
-			// needs to be non-modifying query
-		const map_value_type probe(s.index_map[i->first]);
-		if (probe) {
+		// needs to be non-modifying query
+		const typename map_type::const_iterator f(s.index_map.find(i->first));
+		if (f != s.index_map.end() && f->second) {
 			// recursive meet
 			// now can use modifing lookup
-			if (i->second->meet(*probe)) {
+			if (i->second->meet(*f->second)) {
 				overlap = true;
 			}
 		}
@@ -223,17 +229,17 @@ MULTIDIMENSIONAL_SPARSE_SET_CLASS::subtract(const this_type& s) {
 	typename map_type::const_iterator i(s.index_map.begin());
 	for ( ; i!=s.index_map.end(); i++) {
 		// recall map_value_type is pointer-class
-			// needs to be non-modifying query
-		const map_value_type
-			probe(AS_A(const map_type&, index_map)[i->first]);
-		if (probe) {
+		// needs to be non-modifying query
+		const typename map_type::iterator f(index_map.find(i->first));
+		if (f != index_map.end() && f->second) {
+			const map_value_type probe(f->second);
 			// recursive meet
 			// now can use modifing lookup
 			if (probe->subtract(*(i->second))) {
 				overlap = true;
 				// clean-up
 				if (probe->empty())
-					index_map.erase(i->first);
+					index_map.erase(f);
 			}
 		}
 	}
@@ -306,19 +312,18 @@ MULTIDIMENSIONAL_SPARSE_SET_CLASS::query_compact_dimensions(
 	INVARIANT(min <= max);
 	sub.pop_front();
 	T i = min;
-	const map_value_type probe(AS_A(const map_type&, index_map)[i]);
-	if (!probe)     // referencing un-instantiated index
+	const typename map_type::const_iterator pf(index_map.find(i));
+	if (pf == index_map.end() || !pf->second)     // referencing un-instantiated index
 		return range_list_type();
-	range_list_type s(probe->query_compact_dimensions(sub));
+	range_list_type s(pf->second->query_compact_dimensions(sub));
 	if (s.empty())
 		return range_list_type();
 	for (i++; i<=max; i++) {
-		const map_value_type
-			lprobe(AS_A(const map_type&, index_map)[i]);
-		if (!lprobe)     // referencing un-instantiated index
+		const typename map_type::const_iterator lf(index_map.find(i));
+		if (lf == index_map.end() || !lf->second)     // referencing un-instantiated index
 			return range_list_type();
 		const range_list_type
-			t(lprobe->query_compact_dimensions(sub));
+			t(lf->second->query_compact_dimensions(sub));
 		if (t.empty())
 			return range_list_type();
 		else if (!traits_type::match_range_list(s,t))
@@ -349,19 +354,18 @@ MULTIDIMENSIONAL_SPARSE_SET_CLASS::query_compact_dimensions(
 	INVARIANT(min <= max);
 	sub.pop_front();
 	T i(min);
-	const map_value_type probe(AS_A(const map_type&, index_map)[i]);
-	if (!probe)     // referencing un-instantiated index
+	const typename map_type::const_iterator pf(index_map.find(i));
+	if (pf == index_map.end() || !pf->second)     // referencing un-instantiated index
 		return range_list_type();
-	range_list_type s(probe->query_compact_dimensions(sub));
+	range_list_type s(pf->second->query_compact_dimensions(sub));
 	if (s.empty())
 		return range_list_type();
 	for (i++; i<=max; i++) {
-		const map_value_type
-			lprobe(AS_A(const map_type&, index_map)[i]);
-		if (!lprobe)     // referencing un-instantiated index
+		const typename map_type::const_iterator lf(index_map.find(i));
+		if (lf == index_map.end() || !lf->second)     // referencing un-instantiated index
 			return range_list_type();
 		const range_list_type
-			t(lprobe->query_compact_dimensions(sub));
+			t(lf->second->query_compact_dimensions(sub));
 		if (t.empty())
 			return range_list_type();
 		else if (!traits_type::match_range_list(s,t))
