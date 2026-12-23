@@ -190,8 +190,8 @@ LIST_VECTOR_CLASS::check_invariants(void) const {
 		list_map_checker val(0,0);
 		val = inner_product(++vec_map.begin(), vec_map.end(), 
 			vec_list_front(), val, 
-			ptr_fun(&list_map_checker::add), 
-			ptr_fun(&list_map_checker::mul));
+			&list_map_checker::add, 
+			&list_map_checker::mul);
 		// stops short of the sentinel in the vec_list
 		assert(val.valid());
 	}

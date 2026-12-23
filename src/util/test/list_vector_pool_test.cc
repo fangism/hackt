@@ -12,7 +12,7 @@
 #include <iostream>
 #include <algorithm>
 #include <string>
-#include "util/qmap.tcc"
+#include <map>
 #include "util/memory/list_vector_pool.tcc"
 
 #include "util/what.hh"
@@ -20,7 +20,6 @@
 #include "util/using_ostream.hh"
 using std::string;
 using util::memory::list_vector_pool;
-using util::default_qmap;
 using std::next_permutation;
 
 namespace util {
@@ -31,7 +30,7 @@ namespace util {
 // bogus test class
 class string_manager {
 public:
-	typedef	default_qmap<size_t, string*>::type	string_map_type;
+	typedef	std::map<size_t, string*>	string_map_type;
 	typedef list_vector_pool<string>	string_pool_type;
 private:
 	string_pool_type			string_pool;
@@ -43,8 +42,8 @@ public:
 	}
 
 	void add_index_string(const size_t i, const string& s) {
-		string* sptr = 
-			static_cast<const string_map_type&>(string_map)[i];
+		const string_map_type::const_iterator f(string_map.find(i));
+		string* sptr = (f != string_map.end()) ? f->second : NULL;
 		if (sptr) {
 			*sptr = s;
 		} else {
@@ -56,12 +55,14 @@ public:
 	}
 
 	void delete_index(const size_t i) {
-		string* sptr = 
-			static_cast<const string_map_type&>(string_map)[i];
-		if (sptr) {
-			string_pool.destroy(sptr);
-			string_pool.deallocate(sptr);
-			string_map.erase(i);
+		const string_map_type::iterator f(string_map.find(i));
+		if (f != string_map.end()) {
+			string* sptr = f->second;
+			if (sptr) {
+				string_pool.destroy(sptr);
+				string_pool.deallocate(sptr);
+			}
+			string_map.erase(f);
 		}
 		// doesn't exist
 	}

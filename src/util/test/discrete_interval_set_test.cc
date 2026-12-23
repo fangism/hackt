@@ -22,8 +22,8 @@ static void map_test(void);
 static void overlap_test(void);
 
 int main(int, char*[]) {
-if (0)	map_test();
-if (0)	overlap_test();
+	if (0) { map_test(); }
+	if (0) { overlap_test(); }
 
 	long_ranges r0;
 	cout << r0 << endl;

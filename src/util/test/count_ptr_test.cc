@@ -76,13 +76,20 @@ void test2(void)  {
 	count_ptr<string> s0(new string("It\'s me again!"));
 	cout << *s0 << endl;
 	assert(s0.refs() == 1);
-	s0 = s0;		// could be a problem if not careful!
+	{
+		// assign via reference alias to test self-assignment without -Wself-assign-overloaded
+		count_ptr<string>& s0_alias(s0);
+		s0 = s0_alias;		// could be a problem if not careful!
+	}
 	cout << "I\'m pointing to myself." << endl;
 	assert(s0.refs() == 1);
 	{
 		count_ptr<string> s1(s0);
 		assert(s1.refs() == 2);
-		s1 = s1;
+		{
+			count_ptr<string>& s1_alias(s1);
+			s1 = s1_alias;
+		}
 		assert(s1.refs() == 2);
 		s0 = s1;
 		assert(s1.refs() == 2);
