@@ -36,12 +36,12 @@ if (s.length() && (s != r)) {
 	while (mpos != string::npos) {
 		++subs;
 		// copy non-matching prefix
-		ret.append(t.begin()+tpos, t.begin()+mpos);
+		ret.append(t, tpos, mpos - tpos);
 		ret.append(r);		// substitute match
 		tpos = mpos +slen;	// skip over matched part
 		mpos = t.find(s, tpos);
 	}
-	ret.append(t.begin()+tpos, t.end());	// remainder
+	ret.append(t, tpos, string::npos);	// remainder
 	if (t != ret)
 		t = ret;
 	// otherwise, just leave alone

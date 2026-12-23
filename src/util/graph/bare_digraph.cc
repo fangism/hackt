@@ -143,8 +143,8 @@ bare_digraph::__strong_connect(SCC_type& sccs,
 	STACKTRACE_INDENT_PRINT("visiting " << v << endl);
 	scc_node_info& n(st.node_info[v]);
 	const size_t ss = sccs.size();
-	n.index = ss;
-	n.lowlink = ss;
+	n.index = static_cast<ssize_t>(ss);
+	n.lowlink = static_cast<ssize_t>(ss);
 	sccs.resize(ss +1);
 	set<size_t>& current_scc(sccs.back());
 	st._stack.push(v);
