@@ -107,8 +107,6 @@ noinst_PROGRAMS = \
 	count_ptr_variant_test \
 	sublist_test \
 	deque_iterator_test \
-	hash_map_iterator_O2_bug_test \
-	hash_qmap_test \
 	free_list_test \
 	discrete_interval_set_test \
 	EBCO_test \
@@ -123,11 +121,7 @@ noinst_PROGRAMS = \
 	local_static_store_test \
 	multi_pool_module_test \
 	multidimensional_sparse_set_test \
-	multidimensional_qmap_test \
-	maplikeset_test \
-	multikey_qmap_test \
 	multikey_generator_test \
-	multikey_qmap_slice_test \
 	multikey_set_test \
 	multikey_set_derived_test \
 	packed_array_test \
@@ -136,6 +130,13 @@ noinst_PROGRAMS = \
 	sparse_collection_test \
 	collection_pool_test \
 	digraph_SCC_test
+
+# disabled deprecated C++98 tests:
+#	hash_qmap_test
+#	multidimensional_qmap_test
+#	maplikeset_test
+#	multikey_qmap_test
+#	multikey_qmap_slice_test
 
 AUTO_DEPENDS += exec.autodepend
 # rules for creating .out from executables
@@ -163,8 +164,7 @@ LIBS =
 # but is included in distribution, EXTRA_DIST? don't bother cleaning?
 EMPTY_STDERR_FILES = \
 	link_test.stderr excl_ptr_variant_test.stderr \
-	count_ptr_variant_test.stderr \
-	hash_map_iterator_O2_bug_test.stderr
+	count_ptr_variant_test.stderr
 
 AUTO_STDERR_FILES = multikey_set_derived_test.stderr
 
@@ -184,8 +184,7 @@ gxx_pr29164_operator_delete_SOURCES = gxx-pr29164-operator-delete.cc \
 sublist_test_SOURCES = sublist_test.cc
 deque_iterator_test_SOURCES = deque_iterator_test.cc
 deque_iterator_test_LDADD = libfangutil.la
-hash_map_iterator_O2_bug_test_SOURCES = hash_map_iterator_O2_bug_test.cc
-hash_qmap_test_SOURCES = hash_qmap_test.cc
+# hash_qmap_test_SOURCES = hash_qmap_test.cc
 free_list_test_SOURCES = free_list_test.cc
 free_list_test_LDADD = libfangutil.la
 priority_queue_test_SOURCES = priority_queue_test.cc
@@ -213,12 +212,12 @@ discrete_interval_set_test_SOURCES = discrete_interval_set_test.cc
 EBCO_test_SOURCES = EBCO_test.cc
 multidimensional_sparse_set_test_SOURCES = multidimensional_sparse_set_test.cc
 multidimensional_sparse_set_test_LDADD = libfangutil.la
-multidimensional_qmap_test_SOURCES = multidimensional_qmap_test.cc
-maplikeset_test_SOURCES = maplikeset_test.cc
-multikey_qmap_test_SOURCES = multikey_qmap_test.cc
+# multidimensional_qmap_test_SOURCES = multidimensional_qmap_test.cc
+# maplikeset_test_SOURCES = maplikeset_test.cc
+# multikey_qmap_test_SOURCES = multikey_qmap_test.cc
 multikey_generator_test_SOURCES = multikey_generator_test.cc
-multikey_qmap_slice_test_SOURCES = multikey_qmap_slice_test.cc cube_slice.hh plane_slice.hh
-multikey_qmap_slice_test_LDADD = libfangutil.la
+# multikey_qmap_slice_test_SOURCES = multikey_qmap_slice_test.cc cube_slice.hh plane_slice.hh
+# multikey_qmap_slice_test_LDADD = libfangutil.la
 multikey_set_test_SOURCES = multikey_set_test.cc
 multikey_set_derived_test_SOURCES = multikey_set_derived_test.cc
 integer_traits_test_SOURCES = integer_traits_test.cc
@@ -320,9 +319,6 @@ excl_ptr_variant_test.stderr:
 	$(TOUCH) $@
 
 count_ptr_variant_test.stderr:
-	$(TOUCH) $@
-
-hash_map_iterator_O2_bug_test.stderr:
 	$(TOUCH) $@
 
 # special case: for static_count_ptr_test

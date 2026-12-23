@@ -667,8 +667,6 @@ AC_CONFIG_FILES([src/spicegrind],
 	[chmod +x src/spicegrind])
 AC_CONFIG_FILES([scripts/replace_if_changed.sh],
 	[chmod +x scripts/replace_if_changed.sh])
-AC_CONFIG_FILES([src/util/test/hash_map_iterator_O2_bug_test.test],
-	[chmod +x src/util/test/hash_map_iterator_O2_bug_test.test])
 AC_CONFIG_FILES([src/scripts/deps_to_dot.awk],
 	[chmod +x src/scripts/deps_to_dot.awk])
 AC_CONFIG_FILES([install_transform.sh],
