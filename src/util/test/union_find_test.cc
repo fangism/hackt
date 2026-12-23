@@ -55,7 +55,10 @@ main(int, char*[]) {
 	separator(cout, N);
 }{	// test #1
 	DECLARE_NODES;
-	a = a;
+	{
+		test_type& a_alias(a);
+		a = a_alias;
+	}
 	DUMP_NODES(cout);
 	separator(cout, N);
 }{	// test #2

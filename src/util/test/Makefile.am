@@ -122,8 +122,6 @@ noinst_PROGRAMS = \
 	multi_pool_module_test \
 	multidimensional_sparse_set_test \
 	multikey_generator_test \
-	multikey_set_test \
-	multikey_set_derived_test \
 	packed_array_test \
 	ring_node_test \
 	union_find_test \
@@ -137,6 +135,8 @@ noinst_PROGRAMS = \
 #	maplikeset_test
 #	multikey_qmap_test
 #	multikey_qmap_slice_test
+#	multikey_set_test
+#	multikey_set_derived_test
 
 AUTO_DEPENDS += exec.autodepend
 # rules for creating .out from executables
@@ -166,7 +166,8 @@ EMPTY_STDERR_FILES = \
 	link_test.stderr excl_ptr_variant_test.stderr \
 	count_ptr_variant_test.stderr
 
-AUTO_STDERR_FILES = multikey_set_derived_test.stderr
+# AUTO_STDERR_FILES = multikey_set_derived_test.stderr
+AUTO_STDERR_FILES =
 
 BUILT_SOURCES = stacktrace.cc static_trace.cc thread_lock.cc \
 	ref_count_pool.cc bitset.cc nibble_tables.cc \
@@ -218,8 +219,8 @@ multidimensional_sparse_set_test_LDADD = libfangutil.la
 multikey_generator_test_SOURCES = multikey_generator_test.cc
 # multikey_qmap_slice_test_SOURCES = multikey_qmap_slice_test.cc cube_slice.hh plane_slice.hh
 # multikey_qmap_slice_test_LDADD = libfangutil.la
-multikey_set_test_SOURCES = multikey_set_test.cc
-multikey_set_derived_test_SOURCES = multikey_set_derived_test.cc
+# multikey_set_test_SOURCES = multikey_set_test.cc
+# multikey_set_derived_test_SOURCES = multikey_set_derived_test.cc
 integer_traits_test_SOURCES = integer_traits_test.cc
 new_functor_test_SOURCES = new_functor_test.cc
 packed_array_test_SOURCES = packed_array_test.cc

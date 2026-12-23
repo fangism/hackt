@@ -10,8 +10,6 @@
 #endif
 
 #include <iostream>
-#include "util/qmap.tcc"
-
 #include "util/multidimensional_sparse_set.tcc"
 #include "util/memory/excl_ptr.hh"
 
