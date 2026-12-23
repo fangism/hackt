@@ -91,8 +91,10 @@ __nonmeta_instance_lookup_may_reference_indices_impl(
 		typedef	typename instance_collection_generic_type::const_instance_alias_info_ptr_type
 					alias_ptr_type;
 		typedef	vector<alias_ptr_type>	alias_list_type;
+#if __cplusplus < 201103L
 		typedef	typename traits_type::instance_alias_info_type
 						instance_alias_info_type;
+#endif
 		typedef	typename alias_list_type::const_iterator
 					const_iterator;
 		typedef	typename const_iterator::value_type

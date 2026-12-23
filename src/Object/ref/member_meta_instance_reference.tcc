@@ -286,7 +286,9 @@ MEMBER_INSTANCE_REFERENCE_CLASS::lookup_globally_allocated_indices(
 		const footprint& top,
 		vector<size_t>& indices) const {
 	STACKTRACE_VERBOSE;
+#if __cplusplus < 201103L
 	typedef typename alias_collection_type::const_iterator  const_iterator;
+#endif
 	typedef	global_entry_context::context_result_type
 							context_result_type;
 	vector<context_result_type> tmps;

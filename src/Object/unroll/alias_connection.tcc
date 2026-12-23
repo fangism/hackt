@@ -250,8 +250,10 @@ ALIAS_CONNECTION_CLASS::unroll(const unroll_context& c) const {
 	of aliases while advancing the entire array of iterators in lock-step.  
 ***/
 	do {
+#if __cplusplus < 201103L
 		// convenient scope-local typedef
 		typedef	typename alias_collection_type::iterator iterator_type;
+#endif
 		typedef	typename alias_collection_iterator_array_type::iterator
 						iter_iter_type;
 		// ref_iter_head is the element in the

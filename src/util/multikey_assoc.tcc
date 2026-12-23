@@ -58,9 +58,9 @@ template <class A>
 typename multikey_assoc_compact_helper<D,K>::key_list_pair_type
 multikey_assoc_compact_helper<D,K>::index_extremities(const A& a) {
 	typedef	typename A::const_iterator	const_iterator;
-	typedef	typename A::value_type		value_type;
 	typedef key_list_pair_type		return_type;
 #if __cplusplus < 201103L
+	typedef	typename A::value_type		value_type;
 	typedef	_Select1st<value_type>		key_selector;
 #endif
 	STACKTRACE_MULTIKEY_ASSOC;
@@ -212,9 +212,9 @@ multikey_assoc_compact_helper<D,K>::__is_dense_subslice(
 		const A& a, const key_list_type& l) {
 	typedef key_list_pair_type		return_type;
 	typedef	typename key_type::value_type	key_value_type;
-	typedef	typename A::value_type		value_type;
 	typedef	typename A::const_iterator	const_iterator;
 #if __cplusplus < 201103L
+	typedef	typename A::value_type		value_type;
 	typedef	_Select1st<value_type>		key_selector;
 #endif
 	STACKTRACE_MULTIKEY_ASSOC;
@@ -363,9 +363,9 @@ typename multikey_assoc_compact_helper<1,K>::key_list_pair_type
 multikey_assoc_compact_helper<1,K>::is_compact(const A& a) {
 	typedef key_list_pair_type      return_type;
 	typedef	typename A::const_iterator	const_iterator;
-	typedef	typename A::value_type		value_type;
 //	typedef	typename A::mapped_type		mapped_type;
 #if __cplusplus < 201103L
+	typedef	typename A::value_type		value_type;
 	typedef	_Select1st<value_type>		key_selector;
 //	typedef	_Select2nd<value_type>		value_selector;
 #endif
