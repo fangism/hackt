@@ -23,7 +23,6 @@ DEFAULT_STATIC_TRACE_BEGIN
 #include "util/memory/count_ptr.tcc"
 #include "util/stacktrace.hh"
 #include "util/likely.h"
-#include "util/qmap.tcc"
 
 namespace util {
 using std::list;
