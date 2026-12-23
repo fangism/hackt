@@ -9,6 +9,7 @@
 
 #include <iosfwd>
 #include "util/macros.h"
+#include "util/size_t.h"
 #include "util/attributes.h"
 #include "util/likely.h"
 

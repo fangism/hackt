@@ -13,6 +13,7 @@
 #include "util/boolean_types.hh"
 #include "util/persistent_fwd.hh"
 #include "util/memory/excl_ptr.hh"
+#include "util/size_t.h"
 #include "util/uninitialized.hh"
 
 namespace HAC {
